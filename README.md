@@ -23,7 +23,28 @@ Design a personal productivity assistant that manages daily tasks, reminders, sc
 
 ## System architecture
 
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/15b7477d-8bd4-43ff-a429-d7c520c1b178" />
+
+```mermaid
+flowchart TB
+    A(["USER"]) --> B["Natural Language Interface"]
+    B --> C["Command Understanding"]
+
+    C --> D["Task Manager"]
+    C --> E["Smart Scheduler"]
+    C --> F["Wellness Assistant"]
+    C --> G["General Query Assistant"]
+
+    D --> H[("Local JSON Storage")]
+    E --> H
+    F --> I["Preference Memory"]
+    I --> H
+    G --> J["Optional LLM API"]
+
+    H --> K["Response Generator"]
+    J --> K
+    K --> L(["Personalized User Response"])
+```
+
 
 
 ## Procedure
@@ -126,13 +147,47 @@ You may set \`OPENAI_BASE_URL\` for a compatible provider. Never put API keys in
 ## Expected output — Personal Productivity Assistant Features
 
 ### 1. Daily Task Manager
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Enter Task in Natural Language"]
+    B --> C["Extract Task Details"]
+    C --> D["Identify Deadline and Priority"]
+    D --> E["Save Task in JSON"]
+    E --> F["Display Task List"]
+    F --> G{"Task Completed?"}
+    G -->|Yes| H["Update Status to Completed"]
+    G -->|No| I["Keep Task Pending"]
+    H --> J["Generate Daily Summary"]
+    I --> J
+    J --> K(["End"])
+```
+
 - Accepts task descriptions through natural-language commands.
 - Organises tasks by priority and deadline.
 - Displays pending/completed tasks and a daily summary.
 - Checks due tasks and raises reminders while the app is running.
 
 ### 2. Smart Scheduler
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/90841f4b-45b2-40cf-9d9f-2c2250cae794" />
+
+```mermaid
+flowchart TD
+    A(["New Event Request"]) --> B["Enter Event Details"]
+    B --> C["Extract Date and Time"]
+    C --> D["Calculate Event Duration"]
+    D --> E["Compare Existing Events"]
+    E --> F{"Time Conflict?"}
+
+    F -->|Yes| G["Display Conflict Warning"]
+    G --> H["Suggest Alternative Time"]
+    H --> B
+
+    F -->|No| I["Save Event"]
+    I --> J["Update Schedule"]
+    J --> K["Find Available Free Slots"]
+    K --> L(["Schedule Completed"])
+```
+
 
 - Schedules events with a date, time and duration.
 - Warns about overlapping appointments.
@@ -180,6 +235,35 @@ python -m unittest -v
 \`\`\`
 
 Tests cover date parsing, natural-language time extraction, event overlap, free-slot calculation, task persistence and preference updates.
+
+```mermaid
+flowchart TB
+    A(["Launch Application"]) --> B["Load JSON Memory"]
+    B --> C["Display Main Menu"]
+
+    C --> D{"User Selection"}
+
+    D -->|Tasks| E["Manage Daily Tasks"]
+    D -->|Reminders| F["Check Due Reminders"]
+    D -->|Schedule| G["Manage Events"]
+    D -->|Free Time| H["Find Available Slots"]
+    D -->|Wellness| I["Generate Wellness Tips"]
+    D -->|General Query| J["Process User Question"]
+    D -->|Preferences| K["Update User Preferences"]
+
+    E --> L["Save Application Data"]
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M{"Continue?"}
+    M -->|Yes| C
+    M -->|No| N(["Exit Application"])
+```
+
 
 ## Result
 A personal productivity assistant prototype was implemented with natural-language command handling, task management, due reminders, schedule-conflict detection, free-slot suggestions, wellness recommendations, preference memory and optional LLM integration.
